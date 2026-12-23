@@ -3,6 +3,7 @@ const $=i=>document.getElementById(i),A=(s,r=document)=>[...r.querySelectorAll(s
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const svg=(k,x='')=>`<svg viewBox="${SVG[k][0]}" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" ${x}>${SVG[k][1]}</svg>`;
 const vb=k=>SVG[k][0].split(' ').map(Number);
+A('[data-m]').forEach(e=>e.innerHTML=`<span class="vh">${e.dataset.m}</span>${svg('sm_'+e.dataset.m.toLowerCase())}`);
 A('[data-svg]').forEach(e=>e.innerHTML=svg(e.dataset.svg));
 let tm;const toast=t=>{$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(tm);tm=setTimeout(()=>$('toast').classList.remove('on'),2200)};
 const copy=async(t,m)=>{try{await navigator.clipboard.writeText(t);toast(m||'Gekopieerd')}catch{toast('Kopiëren lukt niet in deze weergave')}};
@@ -29,15 +30,16 @@ const PG=[['foundations','Foundations','h_foundations','Ons fundament bepaalt on
 ['graphics','Graphics','h_graphics','Grafische elementen ondersteunen de boodschap. Nooit ter decoratie, altijd met functie.'],
 ['products','Products','h_products','Onze producten zijn het bewijs van onze overtuiging. Hoe ze worden afgebeeld, bepaalt hoe ze worden begrepen.'],
 ['application','Application','h_application','Goede toepassing is consistentie in de praktijk. Dit laat zien hoe alles samenkomt in de echte wereld.'],
-['resources','Resources','h_resources','Alles wat je nodig hebt om Upfront correct te gebruiken. Eén plek, geen uitzonderingen.']];
+['resources','Resources','h_resources','Alles wat je nodig hebt om Upfront correct te gebruiken. Eén plek, geen uitzonderingen.'],
+['stadsmarkt','Stadsmarkt',null,'Waar eten weer een herkomst heeft. Dezelfde Upfront-overtuiging, maar warmer, landelijker en huiselijker.']];
 $('nav').innerHTML=PG.map(p=>`<a href="#${p[0]}">${p[1]}</a>`).join('');
-$('cards').innerHTML=PG.map(p=>`<a href="#${p[0]}">${svg(p[2],p[2]=='wordmark'?'class="w"':'')}<h2>${p[1]}</h2><p>${p[3]}</p></a>`).join('');
-A('.pg[data-t]').forEach(m=>{m.insertAdjacentHTML('afterbegin',`<div class="hero"><h1>${m.dataset.t}</h1></div>`);
+$('cards').innerHTML=PG.map(p=>!p[2]?`<a class="smcard" href="#${p[0]}"><span><h2 aria-label="Upfront Stadsmarkt">${svg('sm_logo')}</h2><p>${p[3]}</p></span><img src="img/smhero.webp" alt=""></a>`:`<a href="#${p[0]}">${svg(p[2],p[2]=='wordmark'?'class="w"':'')}<h2>${p[1]}</h2><p>${p[3]}</p></a>`).join('');
+A('.pg[data-t]').forEach(m=>{if(!m.querySelector('.smtop'))m.insertAdjacentHTML('afterbegin',`<div class="hero"><h1>${m.dataset.t}</h1></div>`);
  m.querySelector('.intro').insertAdjacentHTML('beforeend',`<nav class="idx" aria-label="Op deze pagina"><b>Op deze pagina</b>${A('section',m).map(s=>`<a href="#${s.id}">${s.querySelector('h2').textContent}</a>`).join('')}</nav>`)});
 const menu=o=>{$('nav').classList.toggle('open',o);$('mb').setAttribute('aria-expanded',o);$('mb').textContent=o?'Sluit':'Menu'};
 $('mb').onclick=()=>menu(!$('nav').classList.contains('open'));
 const go=()=>{const h=location.hash.slice(1),t=h&&$(h),p=t?.closest('.pg')||$('home');
- A('.pg').forEach(m=>m.hidden=m!=p);menu(false);A('dialog[open]').forEach(d=>d.close());
+ A('.pg').forEach(m=>m.hidden=m!=p);document.body.classList.toggle('sm',p.id=='stadsmarkt');menu(false);A('dialog[open]').forEach(d=>d.close());
  A('#nav a').forEach(a=>a.hash=='#'+p.id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  const i=PG.findIndex(x=>x[0]==p.id),a=PG[i-1],b=PG[i+1];
  $('next').hidden=i<0;$('next').innerHTML=i<0?'':`<a href="#${a?a[0]:'home'}"><span>Vorige</span>${a?a[1]:'Home'}</a><a href="#${b?b[0]:'home'}"><span>Volgende</span>${b?b[1]:'Home'}</a>`;
@@ -106,6 +108,15 @@ const C=PAL.slice(0,7);$('con').innerHTML='<tr><th>Achtergrond</th>'+C.map(c=>`<
 const fl=()=>{const q=$('fq').value.toLowerCase().trim(),r=FLAV.filter(f=>(f[0]+' '+f[1]).toLowerCase().includes(q));$('fc').textContent=r.length+(r.length==1?' kleur':' kleuren');$('fl').innerHTML=r.map(f=>`<button data-hex="${f[2]}"><i style="background:${f[2]};color:${on(f[2])}">${esc(f[0])}</i>Pantone ${esc(f[1])}<br>${f[2]}</button>`).join('')||'<p>Geen smaak gevonden. Zoek op een deel van de naam of het Pantone-nummer.</p>'};
 $('fq').oninput=fl;fl();$('pvc').innerHTML=PAL.slice(0,5).map(c=>`<i style="background:#${c[1]};width:34px;height:64px;border-radius:3px"></i>`).join('');
 
+/* stadsmarkt */
+const SM=[['Weidegroen','4E6A3B','Ankerkleur. Logovlakken, signing, footer en knoppen. Vervangt het Performance-rood als merkdrager.'],['Oogstgoud','D9A03A','Warmte en ambacht. Highlights, prijsaccenten, stickers en iconen.'],['Zomerlucht','9EC3E6','Ruimte en frisheid. Achtergronden, koel- en versafdeling, digitale vlakken.'],['Zonlicht','FBEEC1','Licht en zachtheid. Grote vlakken, achtergronden van labels en schapkaarten.']],
+SB=[['Linnen','F7F2E7','Warme achtergrond'],['Melk','FFFDF8','Lichte achtergrond'],['Aarde','2A251F','Tekstkleur']],
+ST=[['Aarde 70%','5F5A53','secundaire tekst'],['Aarde 20%','D4CEC2','lijnen, disabled'],['Aarde 12%','E4DED2','randen, scheidingen'],['Aarde 4%','F2ECE0','sectievlakken']];
+const ssw=(c,r)=>`<button class="sw ${r||''} ${c[1]=='FFFDF8'?'e':''}" data-hex="#${c[1]}" style="background:#${c[1]};color:${lum(c[1])<.2?'#FFFDF8':'#2A251F'}"><b>${c[0]}</b><em>${c[2]}</em><em class="hx">HEX ${c[1]}${r?' &nbsp; ':'<br>'}R ${rgb(c[1]).join(' · ').replace(' · ',' G ').replace(' · ',' B ')}</em></button>`;
+$('smk').innerHTML=SM.map(c=>ssw(c)).join('');$('smb').innerHTML=SB.map(c=>ssw(c)).join('');$('smt').innerHTML=ST.map(c=>ssw(c,'r')).join('');
+$('smi').innerHTML=['Schapen in een weide','Poel in het gras','Tarwe onder een wolkenlucht','Paardenbloemen in de zon','Koeien op heuvels in de avond','Groene vallei met vuurvliegjes','Koe op een heuvel','Vissersboot op stil water','Koe aan de waterkant','Vissersboot met meeuwen','Handen oogsten bladgroente','Verse vis'].map((a,i)=>pic('sm'+(i+1),a+', illustratie')).join('');
+$('smst').innerHTML=[['Blender Display',140,'',500],['Blender H1',64,'105%',500],['Blender H2',44,'120%',500],['Blender H3',28,'120%',500],['Blender Body',18,'150%',400],['Blender Small',14,'150%',400],['Blender Label',13,'130%',700,'TOMATEN · 500 G · €3,95'],['Mackinac Subhead',28,'125%',0],['Mackinac Accent',48,'115%',0],['Mackinac Detail',16,'145%',0]].map(t=>`<tr><td>${t[0]}</td><td>${t[1]} px</td><td>${t[2]||'niet vastgelegd'}</td><td>${t[3]?`<span style="font-weight:${t[3]};font-size:${Math.min(t[1],64)}px;line-height:1.1">${t[4]||'Oogst van vandaag'}</span>`:`<span role="img" aria-label="Vers van het land." style="display:block;color:#2a251f">${svg('sm_acc',`height="${t[1]*.98}"`)}</span>`}</td></tr>`).join('');
+
 /* typografie */
 const TR={headline:['Headline','700',72,.9,'',true],subhead:['Subhead','500',36,1.1,'Echte mensen, echte producten,\nechte ingrediënten.'],body:['Body','400',20,1.2,'We laten dingen zien zoals ze zijn. Geen filters, geen overdrijving. Geen verborgen ingrediënten. Geen misleidende claims. Wat je ziet, is wat je eet.']};
 TR.headline[4]='Tijd voor\nde nieuwe\nstandaard';
@@ -163,7 +174,7 @@ A('[data-zip]').forEach(b=>b.onclick=async()=>{const k=b.dataset.zip,t=b.textCon
 
 /* zoeken */
 const IX=[...PG.map(p=>({t:p[1],s:'Pagina',x:p[3],h:'#'+p[0]})),...A('.pg section').map(s=>({t:s.querySelector('h2').textContent,s:s.closest('.pg').dataset.t,x:s.textContent.slice(0,1800),h:'#'+s.id})),
-...PACK.map(p=>({t:p.n,s:dim(p),x:p.use.join(' ')+' '+p.t+' '+p.m,p:p.key})),...PAL.map(c=>({t:c[0],s:'#'+c[1],x:'kleur '+c[2],c:'#'+c[1]})),...FLAV.map(f=>({t:f[0],s:'Pantone '+f[1],x:'smaak '+f[2],c:f[2]})),...ICONS.map(i=>({t:i[1],s:'Icoon',x:'',h:'#graphics-iconen'}))];
+...PACK.map(p=>({t:p.n,s:dim(p),x:p.use.join(' ')+' '+p.t+' '+p.m,p:p.key})),...[...SM,...SB].map(c=>({t:c[0],s:'#'+c[1],x:'kleur stadsmarkt '+c[2],c:'#'+c[1]})),...PAL.map(c=>({t:c[0],s:'#'+c[1],x:'kleur '+c[2],c:'#'+c[1]})),...FLAV.map(f=>({t:f[0],s:'Pantone '+f[1],x:'smaak '+f[2],c:f[2]})),...ICONS.map(i=>({t:i[1],s:'Icoon',x:'',h:'#graphics-iconen'}))];
 const find=()=>{const q=$('q').value.toLowerCase().trim(),r=!q?IX.slice(0,9):IX.map(i=>{const t=i.t.toLowerCase();return[t.startsWith(q)?0:t.includes(q)?1:(i.s+' '+i.x).toLowerCase().includes(q)?2:9,i]}).filter(a=>a[0]<9).sort((a,b)=>a[0]-b[0]).slice(0,30).map(a=>a[1]);
  $('hits').innerHTML=r.map(i=>`<a href="${i.h||'#'}" data-n="${IX.indexOf(i)}">${i.c?`<i style="background:${i.c}"></i>`:''}${esc(i.t)}<small>${esc(i.s)}</small></a>`).join('')||'<p>Niets gevonden. Probeer een product, smaak, Pantone-nummer of onderwerp.</p>'};
 const openF=()=>{$('q').value='';find();$('find').showModal();$('q').focus()};
