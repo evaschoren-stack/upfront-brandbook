@@ -38,7 +38,7 @@ A('.pg[data-t]').forEach(m=>{if(!m.querySelector('.smtop'))m.insertAdjacentHTML(
  m.querySelector('.intro').insertAdjacentHTML('beforeend',`<nav class="idx" aria-label="Op deze pagina"><b>Op deze pagina</b>${A('section',m).map(s=>`<a href="#${s.id}">${s.querySelector('h2').textContent}</a>`).join('')}</nav>`)});
 const menu=o=>{$('nav').classList.toggle('open',o);$('mb').setAttribute('aria-expanded',o);$('mb').textContent=o?'Sluit':'Menu'};
 $('mb').onclick=()=>menu(!$('nav').classList.contains('open'));
-const go=()=>{const h=location.hash.slice(1),t=h&&$(h),p=t?.closest('.pg')||$('home');
+const go=()=>{const h=location.hash.slice(1),t=h?$(h):null,p=t?.closest('.pg')||$('home');
  A('.pg').forEach(m=>m.hidden=m!=p);document.body.classList.toggle('sm',p.id=='stadsmarkt');menu(false);A('dialog[open]').forEach(d=>d.close());
  A('#nav a').forEach(a=>a.hash=='#'+p.id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  const i=PG.findIndex(x=>x[0]==p.id),a=PG[i-1],b=PG[i+1];
