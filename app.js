@@ -41,7 +41,6 @@ const go=()=>{const h=location.hash.slice(1),t=h&&$(h),p=t?.closest('.pg')||$('h
  A('#nav a').forEach(a=>a.hash=='#'+p.id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  const i=PG.findIndex(x=>x[0]==p.id),a=PG[i-1],b=PG[i+1];
  $('next').hidden=i<0;$('next').innerHTML=i<0?'':`<a href="#${a?a[0]:'home'}"><span>Vorige</span>${a?a[1]:'Home'}</a><a href="#${b?b[0]:'home'}"><span>Volgende</span>${b?b[1]:'Home'}</a>`;
- if(p.id=='logo')evt();
  if(t&&t!=p)t.scrollIntoView({behavior:'instant'});else scrollTo({top:0,behavior:'instant'})};
 addEventListener('hashchange',go);
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.id!='up'&&a.hash==location.hash)go()});
@@ -90,9 +89,6 @@ $('lvp').onclick=async()=>{const[w,h]=LK[lk][2],s=2400/w;save(ln()+'.png',await 
 drawL();
 $('warp').innerHTML=[...SVG.wordmark[1].matchAll(/<path[^>]*>/g)].map((m,i,a)=>{const t=i/(a.length-1)-.5;return`<g transform="translate(22 ${18+Math.abs(t)*22}) scale(.327 ${.42-Math.abs(t)*.24}) rotate(${-t*7} 390 66)">${m[0]}</g>`}).join('');
 $('outl').innerHTML=svg('wordmark').replaceAll('fill="currentColor"','fill="none" stroke="currentColor" stroke-width="3"');
-const evt=()=>{const t=$('evn').value.trim().toUpperCase()||'EVENT';$('ev').innerHTML=`<svg viewBox="0 0 783 250" role="img"><g fill="none">${SVG.wordmark[1]}</g><text x="0" y="0" font-family="Blender" font-weight="500" font-size="100" fill="currentColor" letter-spacing="-2"></text></svg>`;const s=$('ev').firstChild,x=s.querySelector('text');s.setAttribute('aria-label','UPFRONT '+t);x.textContent=t;
- const w=x.getBBox().width;if(!w)return;const f=Math.min(1.6,783/w)*100,sz=f;x.setAttribute('font-size',sz);x.setAttribute('letter-spacing',-.02*sz);x.setAttribute('y',132+28+sz*.7);s.setAttribute('viewBox',`0 0 783 ${132+30+sz*.72}`)};
-$('evn').oninput=evt;document.fonts?.ready.then(evt);
 
 /* kleur */
 const rgb=h=>[0,2,4].map(i=>parseInt(h.replace('#','').substr(i,2),16));
