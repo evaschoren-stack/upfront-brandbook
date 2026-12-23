@@ -117,19 +117,12 @@ let tr='headline';const td=()=>{const r=TR[tr],s=+$('ts').value,l=Math.round(s*r
 const tset=k=>{tr=k;$('ts').value=TR[k][2];$('tt').textContent=TR[k][4];td()};chips($('tr'),Object.entries(TR).map(([k,v])=>[k,v[0]]),tr,tset);tset(tr);$('ts').oninput=td;
 $('ty').onclick=()=>{const r=TR[tr],s=+$('ts').value;copy(`font-family: Blender;\nfont-weight: ${r[1]};\nfont-size: ${s}px;\nline-height: ${r[3]};\nletter-spacing: -0.02em;${r[5]?'\ntext-transform: uppercase;':''}`,'CSS gekopieerd')};
 
-/* iconen en vormen */
+/* iconen */
 let ic='i_cafe';$('ic').innerHTML=ICONS.map(i=>`<button data-i="${i[0]}" aria-pressed="${i[0]==ic}">${svg(i[0])}${i[1]}</button>`).join('');
 const icn=()=>{const n=ICONS.find(i=>i[0]==ic)[1];$('icn').textContent='Gekozen: '+n;return'upfront-icoon-'+slug(n)};icn();
 $('ic').onclick=e=>{const b=e.target.closest('button');if(!b)return;ic=b.dataset.i;A('button',$('ic')).forEach(x=>x.setAttribute('aria-pressed',x==b));icn()};
 $('icy').onclick=()=>copy(file(ic),'SVG gekopieerd');$('ics').onclick=()=>save(icn()+'.svg',file(ic));
 $('icp').onclick=async()=>{const v=vb(ic),s=1024/Math.max(v[2],v[3]);save(icn()+'.png',await svgPng(file(ic),Math.round(v[2]*s),Math.round(v[3]*s)))};
-const SC=[['Lichtblauw en crème','#9DB5E4','#F3F0EB','#F3F0EB','#F3F0EB'],['Crème en rood','#F3F0EB','#8E0001','#121212','#121212'],['Blauw en lichtblauw','#21468B','#9DB5E4','#9DB5E4','#9DB5E4']];
-let sh='s_tin',sc=1;$('shp').innerHTML=SHAPES.map((s,i)=>{const v=vb(s);return`<button data-s="${s}" aria-label="Vorm ${i+1}" aria-pressed="${s==sh}">${svg(s,`width="${Math.round(v[2]/Math.max(v[3],220)*110)}"`)}</button>`}).join('');
-const tile=()=>{const c=SC[sc],v=vb(sh),h=Math.min(500,560/v[2]*v[3]),w=h*v[2]/v[3];return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000" fill="none"><rect width="1000" height="1000" fill="${c[1]}"/>${at('wordmark',207,65,586).replaceAll('currentColor',c[3])}${at(sh,500-w/2,520-h/2,w).replaceAll('currentColor',c[2])}${at('slogan',300,898,400).replaceAll('currentColor',c[4])}</svg>`};
-const dt=()=>$('til').innerHTML=tile();dt();
-$('shp').onclick=e=>{const b=e.target.closest('button');if(!b)return;sh=b.dataset.s;A('button',$('shp')).forEach(x=>x.setAttribute('aria-pressed',x==b));dt()};
-chips($('shc'),SC.map((c,i)=>[i,c[0]]),sc,k=>{sc=+k;dt()});
-$('shs').onclick=()=>save('upfront-tegel.svg',tile());$('shpn').onclick=async()=>save('upfront-tegel.png',await svgPng(tile(),2000,2000));
 
 /* producten */
 const nl=n=>String(n).replace('.',','),dim=p=>p.h?`${nl(p.b)} × ${nl(p.h)}${p.d?' × '+nl(p.d):''} cm`:'Afmeting ontbreekt';
